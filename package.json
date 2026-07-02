@@ -1,0 +1,36 @@
+{
+  "name": "blueos-mcp-server",
+  "version": "0.1.0",
+  "description": "Local MCP server for creating, updating, and validating vivo BlueOS projects.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "blueos-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:mcp": "npm run build && node tests/mcp-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "6.0.3",
+    "vitest": "3.2.4"
+  },
+  "license": "MIT"
+}
